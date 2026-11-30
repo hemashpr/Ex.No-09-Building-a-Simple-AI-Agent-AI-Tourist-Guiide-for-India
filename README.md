@@ -1,50 +1,349 @@
-# Ex.No-09-Building-a-Simple-AI-Agent-AI-Tourist-Guiide-for-India
-## Aim : To design, implement and test a simple goal-based AI agent in Python that plans a personalised India trip itinerary for a tourist, based on the tourist's interest, trip duration and daily budget.
-Introduction
-An AI agent is anything that can perceive its environment through sensors and act upon that environment through actuators in order to achieve a specific goal. A useful way to describe an agent is the PEAS framework — Performance measure, Environment, Actuators and Sensors. Agents are commonly classified as simple reflex agents (react only to the current input), goal-based agents (choose actions that achieve a defined goal) and utility-based agents (choose the action that maximises a measure of “goodness”). In this experiment, an AI Tourist Agent for India is built as a goal-based agent: given a tourist's goal (an enjoyable trip within their interest and budget), the agent perceives the tourist's preferences, reasons over a knowledge base of Indian destinations, plans a day-wise itinerary, and acts by presenting the recommended plan.
-Procedure
-### Step 1: Import Required Libraries
-●	textwrap – used only to neatly wrap long destination descriptions to a fixed line width while printing the itinerary.
-<img width="584" height="34" alt="image" src="https://github.com/user-attachments/assets/d7bd1246-346f-41f8-aec1-fddca7a8e120" />
-### Step 2: Define the Agent's Knowledge Base (Destination Database)
-●	The agent's environment knowledge is stored as a list of dictionaries, one per Indian destination.
-●	Each destination has a category (heritage, spiritual, beach, hill_station, adventure, nature, wildlife), an estimated cost per day, the best travel season and a short description.
-●	This knowledge base plays the same role for the agent that the environment model plays for any goal-based agent — it is what the agent reasons over to choose its actions.
-<img width="619" height="236" alt="image" src="https://github.com/user-attachments/assets/4182dfe7-9114-4557-a80f-a8756a48b2f5" />
-<img width="615" height="347" alt="image" src="https://github.com/user-attachments/assets/320ffc13-4890-4761-9499-34426c329b35" />
-Destination Knowledge Base Summary
-The table below summarises the destinations available to the agent:
-<img width="673" height="213" alt="image" src="https://github.com/user-attachments/assets/c5fea0c9-95f2-482f-a1fb-d9cfafdcf2ea" />
-### Step 3: Perceive — Read the Tourist's Goal / Preferences
-●	The perceive() function represents the agent's sensors: it reads the tourist's profile (interest category, number of days, daily budget) and displays it back to confirm what was understood.
-<img width="585" height="109" alt="image" src="https://github.com/user-attachments/assets/81c0cc39-ba1f-4736-8a51-1eb1ba2ff3f8" />
-### Step 4: Reason — Filter and Rank Matching Destinations
-●	The agent compares every destination in its knowledge base against the tourist's goal: same category and cost per day within the daily budget.
-●	If nothing fits the exact budget, it falls back to all destinations of the requested category, sorted from cheapest to costliest, so the agent always tries to return a useful plan.
-<img width="615" height="148" alt="image" src="https://github.com/user-attachments/assets/ba53e68e-5fb0-4673-83cf-5b705751df15" />
-### Step 5: Plan — Build a Day-wise Itinerary
-●	The agent allocates up to 3 days per destination and moves to the next matching destination once those days are used, cycling back to the first if needed for longer trips.
-●	Consecutive days at the same destination are merged into a single itinerary block, and the total estimated cost is calculated as it plans.
-<img width="612" height="290" alt="image" src="https://github.com/user-attachments/assets/f793c485-908e-4e98-84ca-119671909652" />
-### Step 6: Act — Present the Recommendation to the Tourist
-●	The act() function represents the agent's actuator: it prints a readable, day-wise itinerary with the destination, description, best season and cost for each leg of the trip, followed by the total estimated cost.
-<img width="576" height="177" alt="image" src="https://github.com/user-attachments/assets/55712bdf-2b82-42b0-83f7-5b3eb7d94263" />
-<img width="632" height="89" alt="image" src="https://github.com/user-attachments/assets/9a254225-96b6-4729-be35-29cac298c28d" />
-### Step 7: The Agent Loop — Perceive → Reason → Plan → Act
-●	run_agent() ties the four stages together into a single agent cycle, exactly as a real autonomous agent continuously perceives, reasons and acts within its environment.
-<img width="432" height="89" alt="image" src="https://github.com/user-attachments/assets/0a46568e-9781-457b-8a10-e2a97a95c0a2" />
-### Step 8: Test the Agent with Sample Tourist Profiles
-●	Three realistic tourist profiles are used to test the agent across different interests and budgets: a budget heritage traveller, a mid-budget adventure seeker, and a family looking for a beach holiday.
-<img width="616" height="241" alt="image" src="https://github.com/user-attachments/assets/17613086-5b61-44f1-8d85-cbbae85cfc4b" />
-### Output
-Agent Output – Session 1 (Budget Heritage Traveller)
-●	The agent correctly perceives Ananya's preferences, reasons that Taj Mahal and Jaipur are the matching heritage destinations within budget, and plans a 6-day itinerary split evenly between them.
-<img width="677" height="373" alt="image" src="https://github.com/user-attachments/assets/c92635bd-dffc-470d-ad75-2b8f806e3c70" />
-Agent Output – Sessions 2 and 3 (Adventure Seeker and Beach Holiday)
-●	For the adventure seeker, the agent plans a trip across Coorg and Spiti Valley, both within the Rs. 5,000/day budget.
-●	For the beach-holiday family, the agent alternates between Goa and the Andaman Islands to fill all 7 requested days, and the total estimated cost is calculated automatically for each plan.
-<img width="620" height="532" alt="image" src="https://github.com/user-attachments/assets/d0d7a414-912d-4768-8b4f-933a1037a4c6" />
-Fig 2: Console output for the adventure-seeker and beach-holiday profiles, each with a complete itinerary and total cost.
-## Conclusion
-Thus, a simple goal-based AI Tourist Agent for India was successfully designed, implemented and tested using Python. The agent follows the classic Perceive → Reason → Plan → Act cycle: it perceives a tourist's goal (interest, duration and budget), reasons over a knowledge base of Indian destinations to find matching options, plans a day-wise itinerary, and acts by presenting a complete, costed trip recommendation. This experiment demonstrates the core building blocks of autonomous agents — environment knowledge, perception, reasoning/planning and action — on which more advanced AI agents (using machine learning, real-time APIs and large language models) are built.
+# Experiment 9: Building a Simple AI Agent - AI Tourist Guide for India
 
+**Course:** Artificial Intelligence and Applications  
+**Experiment:** Goal-based AI agent using Python
+
+## Aim
+
+To design, implement and test a simple goal-based AI agent in Python that plans a personalised India trip itinerary for a tourist, based on the tourist's interest, trip duration and daily budget.
+
+## Introduction
+
+An AI agent perceives its environment and acts upon it to achieve a goal. The PEAS framework describes an agent through its **Performance measure, Environment, Actuators and Sensors**. Common agent types include simple reflex agents, goal-based agents and utility-based agents.
+
+In this experiment, the tourist's preferences form the goal. The agent reads the profile, reasons over a knowledge base of Indian destinations, prepares a day-wise itinerary and presents the recommendation.
+
+## Procedure
+
+### Step 1: Import the required library
+
+The program imports Python's `textwrap` module. It is used to wrap long destination descriptions so that the itinerary is easier to read in the console.
+
+```python
+import textwrap
+```
+
+### Step 2: Define the agent's knowledge base
+
+The environment knowledge is stored as a list of dictionaries, with one dictionary for each destination. Each record contains the destination name, state, category, estimated cost per day, best season and a short description. The agent uses this information to select suitable destinations.
+
+The complete destination database is included in the source code file: [tourist_agent.py](tourist_agent.py).
+
+A representative record is shown below:
+
+```python
+{
+    "name": "Taj Mahal, Agra",
+    "state": "Uttar Pradesh",
+    "category": "heritage",
+    "cost_per_day": 2500,
+    "season": "Oct-Apr",
+    "description": "The iconic white-marble mausoleum and a UNESCO World Heritage Site."
+}
+```
+
+### Step 3: Perceive - read the tourist's goal and preferences
+
+The `perceive()` function represents the agent's sensors. It reads the tourist's interest category, trip duration and daily budget, validates the numerical inputs and displays the profile that the agent has understood.
+
+```python
+def perceive(profile):
+    interest = profile["interest"].strip().lower()
+    days = int(profile["days"])
+    budget = int(profile["daily_budget"])
+
+    if days < 1 or budget < 1:
+        raise ValueError("Trip days and daily budget must be positive.")
+
+    print("PERCEPTION")
+    print(f"Interest     : {interest}")
+    print(f"Trip duration: {days} days")
+    print(f"Daily budget : Rs. {budget:,}")
+
+    return {
+        "interest": interest,
+        "days": days,
+        "daily_budget": budget
+    }
+```
+
+### Step 4: Reason - filter and rank matching destinations
+
+The `reason()` function compares each destination with the tourist's requested category and daily budget. It first selects destinations in the requested category that fit the budget and sorts them by cost. If no destination in that category fits the budget, it uses the category matches sorted from lowest to highest cost.
+
+```python
+def reason(goal):
+    category_matches = [
+        place for place in destinations
+        if place["category"] == goal["interest"]
+    ]
+
+    affordable = [
+        place for place in category_matches
+        if place["cost_per_day"] <= goal["daily_budget"]
+    ]
+
+    if affordable:
+        selected = sorted(
+            affordable,
+            key=lambda place: place["cost_per_day"]
+        )
+        print("REASONING")
+        print(
+            f"Found {len(selected)} {goal['interest']} "
+            "destination(s) within budget."
+        )
+    elif category_matches:
+        selected = sorted(
+            category_matches,
+            key=lambda place: place["cost_per_day"]
+        )
+        print("REASONING")
+        print("No exact-budget match. Showing destinations "
+              "in this category from lowest cost.")
+    else:
+        raise ValueError(
+            f"No destinations are listed for category: "
+            f"{goal['interest']}"
+        )
+
+    return selected
+```
+
+### Step 5: Plan - build a day-wise itinerary
+
+The `plan()` function allocates up to three consecutive days to each selected destination. It moves to the next destination when the allocated days are used and cycles through the selected destinations when the requested trip is longer. It also calculates the estimated cost for each itinerary block.
+
+```python
+def plan(goal, selected):
+    remaining = goal["days"]
+    itinerary = []
+    index = 0
+
+    while remaining > 0:
+        place = selected[index % len(selected)]
+        allocated_days = min(3, remaining)
+
+        itinerary.append({
+            "destination": place,
+            "days": allocated_days,
+            "cost": allocated_days * place["cost_per_day"]
+        })
+
+        remaining -= allocated_days
+        index += 1
+
+    return itinerary
+```
+
+### Step 6: Act - present the recommendation
+
+The `act()` function represents the agent's actuator. It prints the day-wise itinerary, destination, category, best season, estimated daily cost, description and total estimated trip cost.
+
+```python
+def act(goal, itinerary):
+    print("\nRECOMMENDED INDIA ITINERARY")
+    print("=" * 64)
+
+    day_number = 1
+    total_cost = 0
+
+    for stop in itinerary:
+        place = stop["destination"]
+        first_day = day_number
+        last_day = day_number + stop["days"] - 1
+
+        print(
+            f"Days {first_day}-{last_day}: "
+            f"{place['name']} ({place['state']})"
+        )
+        print(f"Category : {place['category'].replace('_', ' ').title()}")
+        print(f"Season   : {place['season']}")
+        print(f"Estimate : Rs. {place['cost_per_day']:,} per day")
+        print(textwrap.fill(place["description"], width=64))
+        print(f"Block cost: Rs. {stop['cost']:,}\n")
+
+        total_cost += stop["cost"]
+        day_number = last_day + 1
+
+    print("-" * 64)
+    print(f"Trip duration       : {goal['days']} days")
+    print(f"Estimated total cost: Rs. {total_cost:,}")
+    print(
+        "Note: Estimates are illustrative and exclude "
+        "inter-city travel unless stated."
+    )
+```
+
+### Step 7: Run the agent loop
+
+The `run_agent()` function connects the four stages in sequence: Perceive, Reason, Plan and Act. It forms the complete goal-based agent cycle.
+
+```python
+def run_agent(profile):
+    goal = perceive(profile)
+    selected = reason(goal)
+    itinerary = plan(goal, selected)
+    act(goal, itinerary)
+```
+
+### Step 8: Test the agent with sample tourist profiles
+
+Three sample profiles are used to test the agent with different interests, durations and budgets: a budget heritage traveller, an adventure seeker and a family planning a beach holiday.
+
+```python
+sample_profiles = [
+    {
+        "name": "Ananya - Budget Heritage Traveller",
+        "interest": "heritage",
+        "days": 6,
+        "daily_budget": 3000
+    },
+    {
+        "name": "Rohan - Adventure Seeker",
+        "interest": "adventure",
+        "days": 5,
+        "daily_budget": 5000
+    },
+    {
+        "name": "Family - Beach Holiday",
+        "interest": "beach",
+        "days": 7,
+        "daily_budget": 6000
+    }
+]
+
+if __name__ == "__main__":
+    for profile in sample_profiles:
+        print("\n" + "#" * 64)
+        print(profile["name"].upper())
+        print("#" * 64)
+        run_agent(profile)
+```
+
+## Complete Source Code
+
+The full, runnable Python program, including the destination knowledge base and all functions, is provided here:
+
+[**tourist_agent.py - Complete source code**](tourist_agent.py)
+
+Run the program using:
+
+```bash
+python tourist_agent.py
+```
+
+## Output
+
+The program was executed with all three sample tourist profiles. The resulting console output is shown below.
+
+### Session 1: Budget Heritage Traveller
+
+The agent perceives a six-day heritage trip with a daily budget of Rs. 3,000. It finds three heritage destinations within budget and selects Hampi and the Taj Mahal in ascending cost order for the six-day itinerary.
+
+```text
+PROFILE 1: ANANYA - BUDGET HERITAGE TRAVELLER
+PERCEPTION
+Interest     : heritage
+Trip duration: 6 days
+Daily budget : Rs. 3,000
+
+REASONING
+Found 3 heritage destination(s) within budget.
+
+RECOMMENDED INDIA ITINERARY
+Days 1-3: Hampi (Karnataka)
+Category : Heritage
+Season   : Nov-Feb
+Estimate : Rs. 2,200 per day
+Block cost: Rs. 6,600
+
+Days 4-6: Taj Mahal, Agra (Uttar Pradesh)
+Category : Heritage
+Season   : Oct-Apr
+Estimate : Rs. 2,500 per day
+Block cost: Rs. 7,500
+
+Trip duration       : 6 days
+Estimated total cost: Rs. 14,100
+```
+
+### Session 2: Adventure Seeker
+
+The agent perceives a five-day adventure trip with a daily budget of Rs. 5,000. It selects Coorg and Spiti Valley and allocates three days to Coorg and two days to Spiti Valley.
+
+```text
+PROFILE 2: ROHAN - ADVENTURE SEEKER
+PERCEPTION
+Interest     : adventure
+Trip duration: 5 days
+Daily budget : Rs. 5,000
+
+REASONING
+Found 2 adventure destination(s) within budget.
+
+RECOMMENDED INDIA ITINERARY
+Days 1-3: Coorg (Karnataka)
+Category : Adventure
+Season   : Oct-Mar
+Estimate : Rs. 4,000 per day
+Block cost: Rs. 12,000
+
+Days 4-5: Spiti Valley (Himachal Pradesh)
+Category : Adventure
+Season   : May-Oct
+Estimate : Rs. 5,000 per day
+Block cost: Rs. 10,000
+
+Trip duration       : 5 days
+Estimated total cost: Rs. 22,000
+```
+
+### Session 3: Family Beach Holiday
+
+The agent perceives a seven-day beach trip with a daily budget of Rs. 6,000. It selects Goa and the Andaman Islands and cycles back to Goa for the remaining seventh day.
+
+```text
+PROFILE 3: FAMILY - BEACH HOLIDAY
+PERCEPTION
+Interest     : beach
+Trip duration: 7 days
+Daily budget : Rs. 6,000
+
+REASONING
+Found 2 beach destination(s) within budget.
+
+RECOMMENDED INDIA ITINERARY
+Days 1-3: Goa Beaches (Goa)
+Category : Beach
+Season   : Nov-Feb
+Estimate : Rs. 3,500 per day
+Block cost: Rs. 10,500
+
+Days 4-6: Andaman Islands (Andaman and Nicobar Islands)
+Category : Beach
+Season   : Nov-Apr
+Estimate : Rs. 5,500 per day
+Block cost: Rs. 16,500
+
+Days 7-7: Goa Beaches (Goa)
+Category : Beach
+Season   : Nov-Feb
+Estimate : Rs. 3,500 per day
+Block cost: Rs. 3,500
+
+Trip duration       : 7 days
+Estimated total cost: Rs. 30,500
+```
+
+### Combined Console Output
+
+![Console output showing the three sample tourist profiles and generated itineraries](images/tourist-agent-output.svg)
+
+The complete output is also available in [sample_output.txt](sample_output.txt).
+
+## Conclusion
+
+Thus, a simple goal-based AI Tourist Agent for India was designed, implemented and tested using Python. The agent follows the Perceive → Reason → Plan → Act cycle: it perceives a tourist's goal (interest, duration and budget), reasons over a knowledge base of Indian destinations to find matching options, plans a day-wise itinerary, and acts by presenting a trip recommendation with estimated costs. The experiment demonstrates the core building blocks of autonomous agents: environment knowledge, perception, reasoning, planning and action.
+
+**Note:** Destination costs and seasonal recommendations are illustrative values stored in the program's knowledge base. They are not live quotes or verified travel prices. The itinerary does not calculate travel time, route distance or inter-city transportation costs.
